@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "761ed142-4723-4787-bdcc-8d3d54e5d21c",
+    "name": "CISCO LAB 8.8.3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50794406",
+    "_collection_link": "https://go.postman.co/collection/50794406-761ed142-4723-4787-bdcc-8d3d54e5d21c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "addTicket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();\r\npm.collectionVariables.set(\"service_ticket\", jsonData.response.serviceTicket);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n \"username\": \"cisco\",\r\n \"password\": \"cisco123!\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:58000/api/v1/ticket",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "58000",
+          "path": [
+            "api",
+            "v1",
+            "ticket"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GestHost",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Auth-Token",
+            "value": "{{service_ticket}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:58000/api/v1/host",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "58000",
+          "path": [
+            "api",
+            "v1",
+            "host"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetDeviceNetwork",
+      "protocolProfileBehavior": {
+        "disabledSystemHeaders": {}
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Auth-Token",
+            "value": "{{service_ticket}}"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:58000/api/v1/network-device",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "58000",
+          "path": [
+            "api",
+            "v1",
+            "network-device"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "service_ticket",
+      "value": ""
+    }
+  ]
+}
